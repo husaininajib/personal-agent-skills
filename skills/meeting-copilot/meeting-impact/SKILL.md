@@ -6,6 +6,8 @@ disable-model-invocation: true
 allowed-tools: Read Grep Glob Bash(git log *) Bash(git diff *) Bash(git status *) Bash(git show *) Bash(ls *)
 ---
 
+Input: the user's text after the skill name. Claude Code fills it in on the topic line below; in Codex, take it from the user's message.
+
 Analyze impact of: $ARGUMENTS
 
 If the arguments are empty, use the most recent change discussed in this conversation.
@@ -15,7 +17,7 @@ Trace outward from the thing being changed using targeted Grep: importers/usages
 Format: **Blast radius** (Small / Medium / Large) → **Most affected** (top items) → **Risks to test** → **What to say:**.
 
 ## Ground rules (apply always)
-- Source of project truth: the current repo. Follow its CLAUDE.md. If a repo brief from `/prepare` or earlier investigation exists in this conversation, reuse it instead of re-reading.
+- Source of project truth: the current repo. Follow its CLAUDE.md or AGENTS.md. If a repo brief from the prepare skill or earlier investigation exists in this conversation, reuse it instead of re-reading.
 - Read-only. Never edit files, install dependencies, or run destructive/mutating commands. Use targeted Grep/Glob/Read, not full-repo scans.
 - Cite file paths for every codebase-specific claim. Never invent existing components, hooks, APIs or capabilities; if you did not find it, say so.
 - Label claims: **Verified** (seen in code), **Assumed** (reasonable inference), **Unknown** (needs checking). Ask a clarifying question only if the answer would materially change the assessment.

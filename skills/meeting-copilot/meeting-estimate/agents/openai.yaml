@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Estimate effort"
+  short_description: "Complexity, dependencies and uncertainty"
+policy:
+  allow_implicit_invocation: false

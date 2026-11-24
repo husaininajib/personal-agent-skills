@@ -6,6 +6,8 @@ disable-model-invocation: true
 allowed-tools: Read Grep Glob Bash(git log *) Bash(git diff *) Bash(git status *) Bash(git show *) Bash(ls *)
 ---
 
+Input: the user's text after the skill name. Claude Code fills it in on the topic line below; in Codex, take it from the user's message.
+
 Find edge cases for: $ARGUMENTS
 
 If the arguments are empty, use the most recent topic discussed in this conversation.
@@ -15,7 +17,7 @@ Cover only what is relevant: loading/empty/error/partial/stale states, long or h
 Format: **Biggest gaps** (top 3-5, ranked by user impact, each with one line on why it bites) → **Already handled in repo** (if verified) → **What to say:** (a question or two to raise with the team).
 
 ## Ground rules (apply always)
-- Source of project truth: the current repo. Follow its CLAUDE.md. If a repo brief from `/prepare` or earlier investigation exists in this conversation, reuse it instead of re-reading.
+- Source of project truth: the current repo. Follow its CLAUDE.md or AGENTS.md. If a repo brief from the prepare skill or earlier investigation exists in this conversation, reuse it instead of re-reading.
 - Read-only. Never edit files, install dependencies, or run destructive/mutating commands. Use targeted Grep/Glob/Read, not full-repo scans.
 - Cite file paths for every codebase-specific claim. Never invent existing components, hooks, APIs or capabilities; if you did not find it, say so.
 - Label claims: **Verified** (seen in code), **Assumed** (reasonable inference), **Unknown** (needs checking). Ask a clarifying question only if the answer would materially change the assessment.

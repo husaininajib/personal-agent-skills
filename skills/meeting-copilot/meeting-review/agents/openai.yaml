@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Frontend review"
+  short_description: "Full frontend review of a design"
+policy:
+  allow_implicit_invocation: false

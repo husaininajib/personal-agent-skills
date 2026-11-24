@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Impact analysis"
+  short_description: "What could this change affect?"
+policy:
+  allow_implicit_invocation: false

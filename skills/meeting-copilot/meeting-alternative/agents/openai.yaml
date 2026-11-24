@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Simpler alternatives"
+  short_description: "Simpler or cheaper approaches"
+policy:
+  allow_implicit_invocation: false
