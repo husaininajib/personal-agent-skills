@@ -7,3 +7,5 @@
 `n- Added individual tutor command skills for Claude Code.
 
 - Grouped tutor skills and added name and prefix validation.
+
+- Renamed the general skill to tutor to standardize tutor commands.

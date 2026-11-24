@@ -1,5 +1,5 @@
 ---
-name: personal-tutor
+name: tutor
 description: Use when the user wants adaptive tutoring, asks to understand a subject, or uses a /tutor command.
 ---
 

@@ -9,7 +9,7 @@ Requires Node.js 18 or later. Review this repository and its skill instructions 
 ```sh
 node scripts/install.mjs --platform codex
 node scripts/install.mjs --platform codex --apply
-node scripts/install.mjs --platform claude --skills personal-tutor --apply
+node scripts/install.mjs --platform claude --skills tutor --apply
 ```
 
 The first command previews changes. The second installs every packaged skill; specify comma-separated names after `--skills` to select some. Codex defaults to `~/.agents/skills` and Claude Code to `~/.claude/skills`. Use `--target PATH` to choose a different destination. Existing paths are reported as conflicts and never overwritten or deleted; resolve updates manually only after reviewing changes. A conflict results in a nonzero exit, but other missing skills may still be installed. Restart or open a new session to refresh discovery. Platform-specific syntax and behavior may vary.
@@ -26,6 +26,6 @@ Git history is the change log once this directory is initialized as a Git reposi
 
 Do not commit credentials, personal data, private meeting notes, agent state, machine configuration, or caches. Before publishing, review every file and scan the final Git history; the initial scan is not a guarantee.
 
-## Claude Code tutor commands
+## Tutor commands
 
-The individual skills are named `tutor-explain`, `tutor-simpler`, `tutor-stuck`, `tutor-step`, `tutor-example`, `tutor-why`, `tutor-visual`, `tutor-deep`, `tutor-compare`, `tutor-quiz`, and `tutor-summary`. Install them for Claude Code and invoke them directly, for example `/tutor-quiz`. Start a new session if needed for discovery.
+The general skill is `tutor`; invoke it as `/tutor` in Claude Code or `$tutor` in Codex. The individual skills are named `tutor-explain`, `tutor-simpler`, `tutor-stuck`, `tutor-step`, `tutor-example`, `tutor-why`, `tutor-visual`, `tutor-deep`, `tutor-compare`, `tutor-quiz`, and `tutor-summary`. Install them for Claude Code and invoke them directly, for example `/tutor-quiz`. Start a new session if needed for discovery.

@@ -449,7 +449,7 @@ Audit date: 2026-11-24. This inventory records discovered skill files, not proof
 - **Source:** User-supplied private plugin v0.1.0
 - **Location:** `~/.codex/plugins/cache/created-by-me-remote/personal-tutor/0.1.0/skills/personal-tutor/SKILL.md`
 - **Dependencies:** See source; external dependencies not verified
-- **Compatibility and installation:** Packaged; Codex and Claude format candidate, behavioral testing pending. Install from this repository with scripts/install.mjs.
+- **Compatibility and installation:** The original plugin remains available; the repository copy is named `tutor` and can be installed with scripts/install.mjs. Behavioral testing is pending.
 - **Supporting files:** None found in skill directory.
 
 ## pets
@@ -789,3 +789,5 @@ Added after the original environment audit. Each packages the supplied Personal 
 - **tutor-visual** — Explain the material using an appropriate visual representation.; source: derived from user-supplied Personal Tutor; category: tutoring; files: `skills/personal-tutor/tutor-visual/SKILL.md`; install: `node scripts/install.mjs --platform claude --skills tutor-visual --apply`.
 - **tutor-why** — Explain the underlying reasoning, purpose, and mechanisms.; source: derived from user-supplied Personal Tutor; category: tutoring; files: `skills/personal-tutor/tutor-why/SKILL.md`; install: `node scripts/install.mjs --platform claude --skills tutor-why --apply`.
 
+
+- **tutor** — General adaptive tutor and command menu; source: user-supplied Personal Tutor, with its frontmatter name changed; category: tutoring; file: `skills/personal-tutor/tutor/SKILL.md`; install: `node scripts/install.mjs --platform claude --skills tutor --apply`.
