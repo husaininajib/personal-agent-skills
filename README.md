@@ -29,3 +29,7 @@ Do not commit credentials, personal data, private meeting notes, agent state, ma
 ## Claude Code tutor commands
 
 The individual skills are named `tutor-explain`, `tutor-simpler`, `tutor-stuck`, `tutor-step`, `tutor-example`, `tutor-why`, `tutor-visual`, `tutor-deep`, `tutor-compare`, `tutor-quiz`, and `tutor-summary`. Install them for Claude Code and invoke them directly, for example `/tutor-quiz`. Start a new session if needed for discovery.
+
+## Meeting copilot commands
+
+Nine read-only, manually invoked skills for live design reviews: `/meeting-prepare`, `/meeting-feasibility`, `/meeting-edgecases`, `/meeting-estimate`, `/meeting-alternative`, `/meeting-explain`, `/meeting-impact`, `/meeting-respond` and `/meeting-review`. Append `--deep` for a thorough analysis. Install all with `node scripts/install.mjs --platform claude --skills meeting-feasibility,meeting-edgecases,meeting-estimate,meeting-alternative,meeting-explain,meeting-impact,meeting-respond,meeting-review,meeting-prepare --apply`.

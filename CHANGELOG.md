@@ -7,3 +7,5 @@
 `n- Added individual tutor command skills for Claude Code.
 
 - Grouped tutor skills and added name and prefix validation.
+
+- Added meeting-copilot category: nine read-only `meeting-*` Claude Code skills (feasibility, edgecases, estimate, alternative, explain, impact, respond, review, prepare).
