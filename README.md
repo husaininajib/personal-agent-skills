@@ -35,3 +35,5 @@ The general skill is `tutor`; invoke it as `/tutor` in Claude Code or `$tutor` i
 Nine read-only, manually invoked skills for live design reviews: `/meeting-prepare`, `/meeting-feasibility`, `/meeting-edgecases`, `/meeting-estimate`, `/meeting-alternative`, `/meeting-explain`, `/meeting-impact`, `/meeting-respond` and `/meeting-review`. Append `--deep` for a thorough analysis. Install all with `node scripts/install.mjs --platform claude --skills meeting-feasibility,meeting-edgecases,meeting-estimate,meeting-alternative,meeting-explain,meeting-impact,meeting-respond,meeting-review,meeting-prepare --apply`.
 
 Install for both Claude Code and Codex in one step: `node scripts/install.mjs --platform both --apply`. Invoke as `/meeting-feasibility ...` in Claude Code or `$meeting-feasibility ...` in Codex. Each skill ships `agents/openai.yaml` so Codex does not invoke it implicitly; Claude-only frontmatter is ignored by Codex.
+
+Tutor skills include Codex display names and descriptions in `agents/openai.yaml`. Automatic invocation remains enabled by default.
