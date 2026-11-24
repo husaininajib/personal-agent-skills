@@ -1,6 +1,6 @@
 # Personal Agent Skills
 
-This is the staging repository for a portable personal skills collection. `skills/` contains the skills actually available for installation; `SKILLS.md` inventories the wider environment, including components that are not redistributed here. The collection contains Personal Tutor and individual tutor command skills. The other discovered skills remain on the original device pending provenance, licensing, and dependency review.
+This is the staging repository for a portable personal skills collection. `skills/` contains the skills actually available for installation; `SKILLS.md` inventories the wider environment, including components that are not redistributed here. The collection groups Personal Tutor and its individual command skills under `skills/personal-tutor/`. The other discovered skills remain on the original device pending provenance, licensing, and dependency review.
 
 ## Install
 
@@ -15,6 +15,10 @@ node scripts/install.mjs --platform claude --skills personal-tutor --apply
 The first command previews changes. The second installs every packaged skill; specify comma-separated names after `--skills` to select some. Codex defaults to `~/.agents/skills` and Claude Code to `~/.claude/skills`. Use `--target PATH` to choose a different destination. Existing paths are reported as conflicts and never overwritten or deleted; resolve updates manually only after reviewing changes. A conflict results in a nonzero exit, but other missing skills may still be installed. Restart or open a new session to refresh discovery. Platform-specific syntax and behavior may vary.
 
 For an agent: clone the URL provided by the repository owner, read this README and `SKILLS.md`, preview the desired installation, and ask before replacing existing files. Never assume that inventory-only or host-managed entries are included in `skills/`.
+
+## Organization and validation
+
+Skills live at `skills/<category>/<skill-name>/SKILL.md`. Register each skill's first name component as a prefix in `skill-prefixes.json`; each prefix belongs to one category and every skill name must be unique. Run `node scripts/validate.mjs` before committing. The installer runs the same check and installs each skill directly by name. See `AGENTS.md` for contributor rules.
 
 ## Maintain
 

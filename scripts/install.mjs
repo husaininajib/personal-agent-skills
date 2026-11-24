@@ -1,7 +1,8 @@
-import { readdir, lstat, cp, mkdir, readFile } from 'node:fs/promises';
+import { lstat, cp, mkdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { catalog } from './catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -10,16 +11,14 @@ const platform = option('--platform', 'codex');
 if (!['codex', 'claude'].includes(platform)) throw Error('Use --platform codex or claude');
 const defaultTarget = platform === 'codex' ? path.join(homedir(), '.agents', 'skills') : path.join(homedir(), '.claude', 'skills');
 const target = path.resolve(option('--target', defaultTarget));
-const skillsRoot = path.join(root, 'skills');
-const available = (await readdir(skillsRoot, { withFileTypes: true })).filter(x => x.isDirectory()).map(x => x.name).sort();
+const skills = await catalog(root);
 const selection = option('--skills', 'all');
-const names = selection === 'all' ? available : selection.split(',');
-if (!names.length || names.some(n => !available.includes(n))) throw Error(`Unknown skill. Available: ${available.join(', ')}`);
+const names = selection === 'all' ? skills.map(s => s.name) : selection.split(',');
+if (!names.length || names.some(n => !skills.some(s => s.name === n))) throw Error(`Unknown skill. Available: ${skills.map(s => s.name).join(', ')}`);
 if (new Set(names).size !== names.length) throw Error('Duplicate skill selection');
 const apply = args.includes('--apply');
 for (const n of names) {
-  const source = path.join(skillsRoot, n), dest = path.join(target, n);
-  await readFile(path.join(source, 'SKILL.md'));
+  const source = skills.find(s => s.name === n).dir, dest = path.join(target, n);
   let exists = false; try { await lstat(dest); exists = true; } catch (e) { if (e.code !== 'ENOENT') throw e; }
   console.log(`${exists ? 'CONFLICT' : apply ? 'INSTALL' : 'WOULD INSTALL'} ${n} -> ${dest}`);
   if (exists) { process.exitCode = 1; continue; }
