@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Edge cases"
+  short_description: "Find missed states, a11y gaps and bugs"
+policy:
+  allow_implicit_invocation: false

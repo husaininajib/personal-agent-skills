@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Prepare repo context"
+  short_description: "Gather repo context before a meeting"
+policy:
+  allow_implicit_invocation: false

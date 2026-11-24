@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Feasibility check"
+  short_description: "Is this design feasible in this codebase?"
+policy:
+  allow_implicit_invocation: false

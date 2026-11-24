@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Meeting response"
+  short_description: "Draft a short spoken answer"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting: Explain simply"
+  short_description: "Explain a concept in plain English"
+policy:
+  allow_implicit_invocation: false

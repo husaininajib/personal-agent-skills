@@ -9,3 +9,5 @@
 - Grouped tutor skills and added name and prefix validation.
 
 - Renamed the general skill to tutor to standardize tutor commands.
+- Added meeting-copilot category: nine read-only `meeting-*` Claude Code skills (feasibility, edgecases, estimate, alternative, explain, impact, respond, review, prepare).
+- Made meeting-copilot skills portable to Codex (agents/openai.yaml, neutral input note) and added `--platform both` to the installer.
