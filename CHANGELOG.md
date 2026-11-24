@@ -13,3 +13,4 @@
 - Made meeting-copilot skills portable to Codex (agents/openai.yaml, neutral input note) and added `--platform both` to the installer.
 
 - Added Codex display metadata to tutor skills while retaining automatic invocation.
+- Removed tutor display metadata so Codex can use the skill names.
